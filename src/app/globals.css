@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --bg-black: #000000;
+  --surface-dark: #0a0a0a;
+  --brand-red: #e10600;
+  --brand-red-dark: #3d0000;
+  --text-white: #ffffff;
+  --text-muted: #b3b3b3;
+  --border-hard: #262626;
+}
+
+@theme inline {
+  --color-background: var(--bg-black);
+  --color-foreground: var(--text-white);
+  --color-brand-red: var(--brand-red);
+  --color-brand-red-dark: var(--brand-red-dark);
+  --font-display: var(--font-anton);
+  --font-sans: var(--font-archivo);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-black);
+  color: var(--text-white);
+}
+
+body {
+  background-color: var(--bg-black);
+  color: var(--text-white);
+  font-family: var(--font-archivo), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Street flyer subtle grain/grid texture */
+.bg-flyer-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-red-halftone {
+  background-color: var(--brand-red-dark);
+  background-image: radial-gradient(rgba(225, 6, 0, 0.35) 1.2px, transparent 1.2px);
+  background-size: 10px 10px;
+}
+
+/* Ticket stub with side notches (picote) */
+.ticket-card {
+  position: relative;
+  background-color: #0a0a0a;
+  border: 2px solid #262626;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.ticket-card:hover {
+  border-color: var(--brand-red);
+  transform: translateY(-2px);
+}
+
+.ticket-divider {
+  position: relative;
+  border-top: 2px dashed #333333;
+}
+
+.ticket-divider::before,
+.ticket-divider::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: #000000;
+  border: 2px solid #262626;
+}
+
+.ticket-divider::before {
+  left: -12px;
+}
+
+.ticket-divider::after {
+  right: -12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
